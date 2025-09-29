@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineTune - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <style>
+    /* ✅ Global Reset */
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ✅ Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background: #181818;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      z-index: 1050;
+      transition: left 0.3s ease;
+    }
+    .sidebar h2 {
+      color: #1DB954;
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      color: #b3b3b3;
+      text-decoration: none;
+      padding: 12px 20px;
+      display: block;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      color: #fff;
+      background: #282828;
+      border-left: 4px solid #1DB954;
+    }
+
+    /* ✅ Main Content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* ✅ Carousel Images - Fully Responsive & Fit */
+    .carousel-item img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .carousel-item img {
+        height: 250px;
+        object-fit: cover;
+      }
+    }
+
+    /* ✅ Section titles */
+    .section-title {
+      margin: 30px 0 15px;
+      font-size: 1.4rem;
+      color: #1DB954;
+    }
+
+    /* ✅ Card Styles */
+    .card {
+  background: #181818;
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+  width: 100%;
+  max-width: 260px;
+  min-width: 200px;
+  margin-left: auto;
+  margin-right: auto;
+    }
+    .card img {
+  border-radius: 15px 15px 0 0;
+  width: 100%;
+  height: 180px;
+  min-height: 150px;
+  max-height: 200px;
+  object-fit: cover;
+  aspect-ratio: 16/9;
+  display: block;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(29, 185, 84, 0.5);
+    }
+
+    /* ✅ Sidebar Toggler */
+    .sidebar-toggler {
+      display: none;
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 1100;
+      background: #1DB954;
+      border: none;
+      color: #fff;
+      font-size: 1.7rem;
+      border-radius: 6px;
+      padding: 4px 10px 2px 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* ✅ Responsive Fixes */
+    @media (max-width: 991px) {
+      .sidebar {
+        left: -220px;
+      }
+      .sidebar.active {
+        left: 0;
+      }
+      .sidebar-toggler {
+        display: block;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 15px;
+      }
+      .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1040;
+      }
+      body.sidebar-open {
+        overflow: hidden;
+      }
+
+      /* ✅ Cards 1 per row on mobile */
+      .col-6 {
+        width: 100% !important;
+        max-width: 100%;
+        flex: 0 0 100%;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .sidebar-backdrop {
+        display: none !important;
+      }
+    }
+
+    /* ✅ Footer */
+    .footer {
+      margin-top: auto;
+      width: 100%;
+      background: #181818;
+      color: #b3b3b3;
+      border-top: 1px solid #282828;
+      padding: 30px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Toggler -->
+  <button class="sidebar-toggler" id="sidebarToggler" aria-label="Open sidebar"><i class="bi bi-list"></i></button>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>CineTune</h2>
+    <a href="index.html">Home</a>
+    <a href="movies.html">Movies</a>
+    <a href="music.html">Music</a>
+    <a href="cart.html">Cart</a>
+    <a href="profile.html">Profile</a>
+    <a href="login.html">Login</a>
+  </div>
+
+  <!-- Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" style="display:none;"></div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Carousel -->
+    <div id="heroCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="Assets/Photos/37797-3840x2160-desktop-4k-the-dark-knight-wallpaper-image.jpg" alt="Movie">
+        </div>
+        <div class="carousel-item">
+          <img src="Assets/Photos/slide 3.jpg" alt="Music">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <!-- Trending Trailers -->
+    <h3 class="section-title" data-aos="fade-right">🎬 Trending Trailers</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/dada.jpg" alt="Movie 1">
+          <div class="card-body">
+            <h6 class="card-title">Dada "The Appa"</h6>
+            <button class="btn btn-sm btn-success">▶ Trailer</button>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in" data-aos-delay="100">
+          <img src="Assets/Photos/Anyone But You.jpg" alt="Movie 2">
+          <div class="card-body">
+            <h6 class="card-title">Anyone But You</h6>
+            <button class="btn btn-sm btn-success">▶ Trailer</button>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Charts -->
+    <h3 class="section-title" data-aos="fade-right">🎵 Top Charts</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="card">
+          <img src="Assets/Photos/Power.jpg" alt="Song 1">
+          <div class="card-body">
+            <h6 class="card-title">Coolie-Powerhouse</h6>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card">
+          <img src="Assets/Photos/per.jpg" alt="Song 2">
+          <div class="card-body">
+            <h6 class="card-title">Perfect</h6>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <h5 class="text-success">CineTune</h5>
+
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+    const sidebar = document.getElementById('sidebar');
+    const toggler = document.getElementById('sidebarToggler');
+    const backdrop = document.getElementById('sidebarBackdrop');
+
+    function openSidebar() {
+      sidebar.classList.add('active');
+      backdrop.style.display = 'block';
+      document.body.classList.add('sidebar-open');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('active');
+      backdrop.style.display = 'none';
+      document.body.classList.remove('sidebar-open');
+    }
+
+    toggler.addEventListener('click', openSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 992) closeSidebar();
+    });
+  </script>
+</body>
+</html>

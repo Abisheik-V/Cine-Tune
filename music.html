@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineTune - Music</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <style>
+    html, body {
+      height: 100%;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .footer {
+      margin-top: auto !important;
+      width: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background: #181818;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar h2 {
+      color: #1DB954;
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      color: #b3b3b3;
+      text-decoration: none;
+      padding: 12px 20px;
+      display: block;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      color: #fff;
+      background: #282828;
+      border-left: 4px solid #1DB954;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    /* Section Title */
+    .section-title {
+      margin: 30px 0 15px;
+      font-size: 1.4rem;
+      color: #1DB954;
+    }
+
+    /* Music Cards */
+    .card {
+      background: #181818;
+      border: none;
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+    .card img {
+      border-radius: 15px 15px 0 0;
+      object-fit: cover;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(29, 185, 84, 0.5);
+    }
+
+    .btn-success {
+      background-color: #1DB954;
+      border: none;
+    }
+    .btn-success:hover {
+      background-color: #1ed760;
+    }
+
+    /* Audio Player */
+    .audio-player {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Sidebar Toggler */
+    .sidebar-toggler {
+      display: none;
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 1100;
+      background: #1DB954;
+      border: none;
+      color: #fff;
+      font-size: 1.7rem;
+      border-radius: 6px;
+      padding: 4px 10px 2px 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 991px) {
+      /* Stack music cards one per row on mobile */
+      .col-6, .col-md-3 {
+        width: 100% !important;
+        max-width: 100%;
+        flex: 0 0 100%;
+        display: flex;
+        justify-content: center;
+      }
+      .sidebar {
+        left: -220px;
+        transition: left 0.3s;
+        width: 220px;
+        height: 100vh;
+        position: fixed;
+        z-index: 1050;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+      .sidebar.active {
+        left: 0;
+      }
+      .sidebar-toggler {
+        display: block;
+      }
+      .main-content {
+        margin-left: 0;
+        margin-top: 20px;
+      }
+      body.sidebar-open {
+        overflow: hidden;
+      }
+      .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1040;
+      }
+      /* Ensure cards are consistently sized and centered on mobile */
+      .col-6, .col-md-3 {
+        width: 100% !important;
+        max-width: 100%;
+        flex: 0 0 100%;
+        display: flex;
+        justify-content: center;
+      }
+      .card {
+        width: 90vw;
+        max-width: 340px;
+        min-width: 220px;
+        margin: 0 auto 12px auto;
+      }
+      .card-img-top {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+    }
+    @media (min-width: 992px) {
+      .sidebar-backdrop {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Toggler (Hamburger) -->
+  <button class="sidebar-toggler" id="sidebarToggler" aria-label="Open sidebar"><i class="bi bi-list"></i></button>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>CineTune</h2>
+    <a href="index.html">Home</a>
+    <a href="movies.html">Movies</a>
+    <a href="music.html">Music</a>
+    <a href="cart.html">Cart</a>
+    <a href="profile.html">Profile</a>
+    <a href="login.html">Login</a>
+  </div>
+  <!-- Sidebar Backdrop for mobile -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" style="display:none;"></div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Tamil Songs -->
+    <h3 class="section-title" data-aos="fade-right">🎵 Tamil Songs</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/Power.jpg" class="card-img-top" alt="Tamil Song 1">
+          <div class="card-body">
+            <h6 class="card-title">Coolie-Powerhouse</h6>
+            <p>₹99</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio1')">▶ Preview</button>
+            <audio id="audio1" class="audio-player" src="Assets/Photos/Powerhouse.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/poga.jpg" class="card-img-top" alt="Tamil Song 2">
+          <div class="card-body">
+            <h6 class="card-title">Dada-Pogathey</h6>
+            <p>₹109</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio2')">▶ Preview</button>
+            <audio id="audio2" class="audio-player" src="Assets/Photos/Pogathey.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/og.jpg" class="card-img-top" alt="Tamil Song 3">
+          <div class="card-body">
+            <h6 class="card-title">GBU-Og  Sambavam</h6>
+            <p>₹119</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio3')">▶ Preview</button>
+            <audio id="audio3" class="audio-player" src="Assets/Photos/Og Sambavam.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/katchi.jpg" class="card-img-top" alt="Tamil Song 4">
+          <div class="card-body">
+            <h6 class="card-title">Katchi Sera</h6>
+            <p>₹129</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio4')">▶ Preview</button>
+            <audio id="audio4" class="audio-player" src="Assets/Photos/Katchi Sera.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- English Songs -->
+    <h3 class="section-title" data-aos="fade-right">🎵 English Songs</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/per.jpg" class="card-img-top" alt="English Song 1">
+          <div class="card-body">
+            <h6 class="card-title">Perfect</h6>
+            <p>₹129</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio5')">▶ Preview</button>
+            <audio id="audio5" class="audio-player" src="Assets/Photos/perfect.mp3.unknown"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/die.jpg" class="card-img-top" alt="English Song 2">
+          <div class="card-body">
+            <h6 class="card-title">Die with a Smile</h6>
+            <p>₹139</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio6')">▶ Preview</button>
+            <audio id="audio6" class="audio-player" src="Assets/Photos/Die with a Smile.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/mary.jpg" class="card-img-top" alt="English Song 3">
+          <div class="card-body">
+            <h6 class="card-title">Mary On a Cross</h6>
+            <p>₹149</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio7')">▶ Preview</button>
+            <audio id="audio7" class="audio-player" src="Assets/Photos/mary on a cross.mp3.unknown"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/super.jpg" class="card-img-top" alt="English Song 4">
+          <div class="card-body">
+            <h6 class="card-title">Eminem-Superman</h6>
+            <p>₹159</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio8')">▶ Preview</button>
+            <audio id="audio8" class="audio-player" src="Assets/Photos/superman.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Malayalam Songs -->
+    <h3 class="section-title" data-aos="fade-right">🎵 Malayalam Songs</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/en.jpg" class="card-img-top" alt="Malayalam Song 1">
+          <div class="card-body">
+            <h6 class="card-title">En_Chare</h6>
+            <p>₹99</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio9')">▶ Preview</button>
+            <audio id="audio9" class="audio-player" src="Assets/Photos/en_chare.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telugu Songs -->
+    <h3 class="section-title" data-aos="fade-right">🎵 Telugu Songs</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/chutta.jpg" class="card-img-top" alt="Telugu Song 1">
+          <div class="card-body">
+            <h6 class="card-title">Devara-Chuttamalle</h6>
+            <p>₹109</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio10')">▶ Preview</button>
+            <audio id="audio10" class="audio-player" src="Assets/Photos/Chuttamalle.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hindi Songs -->
+    <h3 class="section-title" data-aos="fade-right">🎵 Hindi Songs</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="card" data-aos="zoom-in">
+          <img src="Assets/Photos/parama.jpg" class="card-img-top" alt="Hindi Song 1">
+          <div class="card-body">
+            <h6 class="card-title">Hindi Song 1</h6>
+            <p>₹119</p>
+            <button class="btn btn-sm btn-success" onclick="playPreview('audio11')">▶ Preview</button>
+            <audio id="audio11" class="audio-player" src="Assets/Photos/paramasundari.mp3"></audio>
+            <button class="btn btn-sm btn-outline-light">+ Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Sidebar toggler logic
+    const sidebar = document.getElementById('sidebar');
+    const toggler = document.getElementById('sidebarToggler');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    function openSidebar() {
+      sidebar.classList.add('active');
+      backdrop.style.display = 'block';
+      document.body.classList.add('sidebar-open');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('active');
+      backdrop.style.display = 'none';
+      document.body.classList.remove('sidebar-open');
+    }
+    toggler.addEventListener('click', openSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+    window.addEventListener('resize', function() {
+      if(window.innerWidth >= 992) closeSidebar();
+    });
+
+    // Audio preview logic
+    let currentAudio = null;
+    function playPreview(id) {
+      let audio = document.getElementById(id);
+      if (currentAudio && currentAudio !== audio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      if (audio.paused) {
+        audio.play();
+        currentAudio = audio;
+        setTimeout(() => {
+          if (!audio.paused) {
+            audio.pause();
+            audio.currentTime = 0;
+          }
+        }, 30000);
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    }
+  </script>
+
+
+
+</body>
+</html>
